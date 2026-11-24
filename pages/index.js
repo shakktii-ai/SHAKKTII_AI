@@ -1720,7 +1720,10 @@ export default function Home() {
           content="Practice realistic mock interviews, analyze your resume for ATS, and improve with instant AI feedback on MockMingle."
         />
         <meta name="twitter:image" content="/student_logo.png" />
-
+<meta
+    name="google-site-verification"
+    content="4TgRRfbZeULygZ-UWsEb9Eoy0_7cXP4LFAf-zjuco0M"
+  />
         {/* Structured JSON-LD Schema */}
         <script
           type="application/ld+json"
