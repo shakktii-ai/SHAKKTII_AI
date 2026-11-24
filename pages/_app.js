@@ -58,6 +58,7 @@
 
 import "@/styles/globals.css";
 import { useEffect, useState } from "react";
+import Head from "next/head";
 import { useRouter } from "next/router";
 import AdminNav from "@/components/adminNav";
 import Navbar from "@/components/navbar";
@@ -93,6 +94,12 @@ export default function App({ Component, pageProps }) {
 
   return (
     <>
+      <Head>
+        <meta
+          name="google-site-verification"
+          content="4TgRRfbZeULygZ-UWsEb9Eoy0_7cXP4LFAf-zjuco0M"
+        />
+      </Head>
       <Script
         src="https://www.googletagmanager.com/gtag/js?id=G-NW60GQ9NYE"
         strategy="afterInteractive"
