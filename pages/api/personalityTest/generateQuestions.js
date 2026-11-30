@@ -73,7 +73,7 @@ export default async function handler(req, res) {
     ].join(' ');
 
     const response = await openai.chat.completions.create({
-      model: "gpt-4",
+      model: "gpt-4.1",
       temperature: 0.7,
       messages: [
         {

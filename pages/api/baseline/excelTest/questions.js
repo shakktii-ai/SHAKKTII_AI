@@ -60,7 +60,7 @@ export default async function handler(req, res) {
 
     // Use gpt-4 as requested
     const response = await openai.chat.completions.create({
-      model: "gpt-4",
+      model: "gpt-4.1",
       temperature: 0.5,
       max_tokens: 2200,
       messages: [

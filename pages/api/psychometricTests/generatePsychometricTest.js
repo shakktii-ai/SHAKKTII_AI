@@ -224,7 +224,7 @@ CRITICAL: You MUST return EXACTLY 30 questions. Return ONLY the JSON array with 
   }
 
   const payload = {
-    model: 'gpt-4',
+    model: 'gpt-4.1',
     temperature: 0.7,
     max_tokens: 4500,
     messages: [

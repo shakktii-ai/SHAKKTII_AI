@@ -511,7 +511,7 @@ No headers. No categories. No explanations. No blank lines between questions.
 30. Question here.`;
 
   const payload = {
-    model: 'gpt-4',
+    model: 'gpt-4.1',
     temperature: 0.85,
     max_tokens: 3500,
     messages: [
