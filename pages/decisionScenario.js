@@ -28,6 +28,7 @@ function DecisionScenario() {
   const [scenarios, setScenarios] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [isFetchingScenarios, setIsFetchingScenarios] = useState(false);
   const [testStarted, setTestStarted] = useState(false);
   const [timeLeft, setTimeLeft] = useState(0);
   const [selectedOption, setSelectedOption] = useState(null);
@@ -73,15 +74,16 @@ function DecisionScenario() {
   // Fetch level progress data when component mounts
   useEffect(() => {
     if (token) {
-      fetchLevelProgress();
+      fetchLevelProgress({ manageLoading: false });
     }
   }, [token]);
 
   // Fetch user's level progress
-  const fetchLevelProgress = async () => {
+const fetchLevelProgress = async ({ manageLoading = true } = {}) => {
     try {
-      setLoading(true);
-      
+        if (manageLoading) {
+            setLoading(true);
+        }
       // Get userId from localStorage if available
       let userId = 'guest';
       if (typeof window !== 'undefined') {
@@ -135,7 +137,9 @@ function DecisionScenario() {
       return defaultProgress;
       
     } finally {
-      setLoading(false);
+      if (manageLoading) {
+    setLoading(false);
+}
     }
   };
 
@@ -307,150 +311,287 @@ function DecisionScenario() {
   // Fallback scenarios have been completely removed - always using GPT API
   
   // Start the practice with selected difficulty and level
-  const startPractice = async () => {
-    if (!selectedLevel) return;
+  // const startPractice = async () => {
+  //   if (!selectedLevel) return;
     
-    try {
-      setLoading(true);
+  //   try {
+  //     setLoading(true);
       
-      // First, refresh the level progress to ensure we have the latest data
-      const updatedProgress = await fetchLevelProgress();
+  //     // First, refresh the level progress to ensure we have the latest data
+  //     const updatedProgress = await fetchLevelProgress();
       
-      // Check if the selected level is locked
-      const levelData = updatedProgress?.[difficulty]?.[selectedLevel - 1];
-      const isLocked = levelData?.locked;
+  //     // Check if the selected level is locked
+  //     const levelData = updatedProgress?.[difficulty]?.[selectedLevel - 1];
+  //     const isLocked = levelData?.locked;
       
-      console.log(`Starting practice for ${difficulty} level ${selectedLevel}`, { 
-        levelData,
-        isLocked,
-        allLevels: updatedProgress?.[difficulty]
-      });
+  //     console.log(`Starting practice for ${difficulty} level ${selectedLevel}`, { 
+  //       levelData,
+  //       isLocked,
+  //       allLevels: updatedProgress?.[difficulty]
+  //     });
       
-      if (isLocked) {
-        console.log(`Level ${selectedLevel} (${difficulty}) is locked. Cannot start.`);
-        setErrorMessage(`Level ${selectedLevel} is locked. Please complete the previous level first.`);
-        setShowError(true);
-        setShowEvaluation(false);
-        setShowLevelSelection(true);
-        setShowScenario(false);
-        return;
-      }
+  //     if (isLocked) {
+  //       console.log(`Level ${selectedLevel} (${difficulty}) is locked. Cannot start.`);
+  //       setErrorMessage(`Level ${selectedLevel} is locked. Please complete the previous level first.`);
+  //       setShowError(true);
+  //       setShowEvaluation(false);
+  //       setShowLevelSelection(true);
+  //       setShowScenario(false);
+  //       return;
+  //     }
       
-      // Reset UI state
-      setShowWelcome(false);
-      setShowLevelSelection(false);
-      setShowEvaluation(false);
-      setShowScenario(true);
-      setShowError(false);
+  //     // Reset UI state
+  //     setShowWelcome(false);
+  //     setShowLevelSelection(false);
+  //     setShowEvaluation(false);
+  //     setShowScenario(true);
+  //     setShowError(false);
       
-      console.log(`Starting practice for ${difficulty} level ${selectedLevel}`);
+  //     console.log(`Starting practice for ${difficulty} level ${selectedLevel}`);
       
-      // Use GET request with query parameters to avoid 431 errors
-      const url = `/api/fetchDecisionScenarios?difficulty=${encodeURIComponent(difficulty)}&level=${encodeURIComponent(selectedLevel)}&_t=${Date.now()}`;
-      console.log('Fetching scenarios from URL:', url);
+  //     // Use GET request with query parameters to avoid 431 errors
+  //     const url = `/api/fetchDecisionScenarios?difficulty=${encodeURIComponent(difficulty)}&level=${encodeURIComponent(selectedLevel)}&_t=${Date.now()}`;
+  //     console.log('Fetching scenarios from URL:', url);
       
-      // Add retry mechanism for better resilience
-      const maxRetries = 2;
-      let retries = 0;
-      let success = false;
-      let data;
+  //     // Add retry mechanism for better resilience
+  //     const maxRetries = 2;
+  //     let retries = 0;
+  //     let success = false;
+  //     let data;
       
-      while (!success && retries <= maxRetries) {
-        try {
-          const response = await fetch(url, {
-            method: 'GET',  // Using GET instead of POST to avoid large headers
-            headers: {
-              'Accept': 'application/json',
-              'Cache-Control': 'no-cache' // Prevent caching
-            }
-          });
+  //     while (!success && retries <= maxRetries) {
+  //       try {
+  //         const response = await fetch(url, {
+  //           method: 'GET',  // Using GET instead of POST to avoid large headers
+  //           headers: {
+  //             'Accept': 'application/json',
+  //             'Cache-Control': 'no-cache' // Prevent caching
+  //           }
+  //         });
           
-          if (!response.ok) {
-            console.warn(`Server responded with status: ${response.status} - Retry ${retries}/${maxRetries}`);
-            // Try to get detailed error message from response
-            const errorData = await response.json().catch(() => ({}));
-            if (errorData && errorData.message) {
-              throw new Error(`${errorData.message}`);
-            } else {
-              throw new Error(`API responded with status ${response.status}`);
-            }
-          }
+  //         if (!response.ok) {
+  //           console.warn(`Server responded with status: ${response.status} - Retry ${retries}/${maxRetries}`);
+  //           // Try to get detailed error message from response
+  //           const errorData = await response.json().catch(() => ({}));
+  //           if (errorData && errorData.message) {
+  //             throw new Error(`${errorData.message}`);
+  //           } else {
+  //             throw new Error(`API responded with status ${response.status}`);
+  //           }
+  //         }
 
-          const text = await response.text();
-          console.log('Response text length:', text.length);
+  //         const text = await response.text();
+  //         console.log('Response text length:', text.length);
           
-          if (!text || text.trim() === '') {
-            throw new Error('Empty response received from API');
-          }
+  //         if (!text || text.trim() === '') {
+  //           throw new Error('Empty response received from API');
+  //         }
           
-          data = JSON.parse(text);
-          success = true;
-        } catch (error) {
-          retries++;
-          console.error(`API call attempt ${retries} failed:`, error);
+  //         data = JSON.parse(text);
+  //         success = true;
+  //       } catch (error) {
+  //         retries++;
+  //         console.error(`API call attempt ${retries} failed:`, error);
           
-          if (retries > maxRetries) {
-            throw error; // Rethrow to be caught by outer catch
-          }
+  //         if (retries > maxRetries) {
+  //           throw error; // Rethrow to be caught by outer catch
+  //         }
           
-          // Wait before retrying
-          await new Promise(resolve => setTimeout(resolve, 1000));
-        }
-      }
+  //         // Wait before retrying
+  //         await new Promise(resolve => setTimeout(resolve, 1000));
+  //       }
+  //     }
       
-      if (data && data.success && data.scenarios && data.scenarios.length > 0) {
-        console.log(`Received ${data.scenarios.length} scenarios for ${difficulty} level ${selectedLevel}`);
+  //     if (data && data.success && data.scenarios && data.scenarios.length > 0) {
+  //       console.log(`Received ${data.scenarios.length} scenarios for ${difficulty} level ${selectedLevel}`);
         
+  //       setScenarios(data.scenarios);
+  //       setCurrentIndex(0);
+  //       setSelectedOption(null);
+  //       setTestStarted(true);
+  //       setTestCompleted(false);
+  //       setShowLevelSelection(false);
+  //       setShowEvaluation(false);
+  //       setResponses([]);
+  //       setEvaluationResult(null);
+        
+  //       // Start the timer
+  //       const timeLimit = data.scenarios[0].timeLimit || 120;
+  //       setTimeLeft(timeLimit);
+        
+  //       // Clear any existing timer
+  //       if (timerRef.current) {
+  //         clearInterval(timerRef.current);
+  //         timerRef.current = null;
+  //       }
+        
+  //       // Set up the timer
+  //       timerRef.current = setInterval(() => {
+  //         setTimeLeft(prevTime => {
+  //           if (prevTime <= 1) {
+  //             clearInterval(timerRef.current);
+  //             timerRef.current = null;
+  //             return 0;
+  //           }
+  //           return prevTime - 1;
+  //         });
+  //       }, 1000);
+  //     } else {
+  //       throw new Error('Invalid scenario data structure received from API');
+  //     }
+  //   } catch (error) {
+  //     console.error('Error fetching scenarios:', error);
+      
+  //     // Set appropriate error message based on error type
+  //     const message = error.toString().includes('API key') ?
+  //       'Missing OpenAI API key. Please add your API key to the environment variables.' :
+  //       'Failed to load scenarios from API. Please try again later or contact support.';
+      
+  //     // Show the error message
+  //     setErrorMessage(message);
+  //     setShowError(true);
+  //     setShowLevelSelection(true); // Return to level selection
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
+const startPractice = async () => {
+    if (!selectedLevel || isFetchingScenarios) return;
+
+    setIsFetchingScenarios(true);
+    setShowError(false);
+
+    try {
+        // Refresh progress without changing the global loading state
+        const updatedProgress = await fetchLevelProgress({
+            manageLoading: false,
+        });
+
+        // Check whether the selected level is locked
+        const levelData = updatedProgress?.[difficulty]?.[selectedLevel - 1];
+
+        if (levelData?.locked) {
+            setErrorMessage(
+                `Level ${selectedLevel} is locked. Please complete the previous level first.`
+            );
+            setShowError(true);
+            return;
+        }
+
+        // Keep the existing screen visible while questions are loading.
+        // Do not hide level selection before the API succeeds.
+
+        const url = `/api/fetchDecisionScenarios?difficulty=${encodeURIComponent(
+            difficulty
+        )}&level=${encodeURIComponent(selectedLevel)}&_t=${Date.now()}`;
+
+        const maxRetries = 2;
+        let retries = 0;
+        let success = false;
+        let data;
+
+        while (!success && retries <= maxRetries) {
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        Accept: 'application/json',
+                        'Cache-Control': 'no-cache',
+                    },
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({}));
+
+                    throw new Error(
+                        errorData.message ||
+                        `API responded with status ${response.status}`
+                    );
+                }
+
+                data = await response.json();
+
+                if (!data?.success || !Array.isArray(data.scenarios) ||
+                    data.scenarios.length === 0) {
+                    throw new Error(
+                        'Invalid scenario data received from API.'
+                    );
+                }
+
+                success = true;
+
+            } catch (error) {
+                retries++;
+                console.error(
+                    `Scenario fetch attempt ${retries} failed:`,
+                    error
+                );
+
+                if (retries > maxRetries) {
+                    throw error;
+                }
+
+                await new Promise(resolve => setTimeout(resolve, 1000));
+            }
+        }
+
+        // Clear any existing timer
+        if (timerRef.current) {
+            clearInterval(timerRef.current);
+            timerRef.current = null;
+        }
+
+        // Update question data only after successful API response
         setScenarios(data.scenarios);
         setCurrentIndex(0);
         setSelectedOption(null);
-        setTestStarted(true);
-        setTestCompleted(false);
-        setShowLevelSelection(false);
-        setShowEvaluation(false);
         setResponses([]);
         setEvaluationResult(null);
-        
-        // Start the timer
+        setTestCompleted(false);
+        setTestStarted(true);
+
+        // Update screen states after questions are available
+        setShowWelcome(false);
+        setShowLevelSelection(false);
+        setShowEvaluation(false);
+        setShowScenario(true);
+
+        // Initialize timer
         const timeLimit = data.scenarios[0].timeLimit || 120;
         setTimeLeft(timeLimit);
-        
-        // Clear any existing timer
-        if (timerRef.current) {
-          clearInterval(timerRef.current);
-          timerRef.current = null;
-        }
-        
-        // Set up the timer
+
         timerRef.current = setInterval(() => {
-          setTimeLeft(prevTime => {
-            if (prevTime <= 1) {
-              clearInterval(timerRef.current);
-              timerRef.current = null;
-              return 0;
-            }
-            return prevTime - 1;
-          });
+            setTimeLeft(prevTime => {
+                if (prevTime <= 1) {
+                    clearInterval(timerRef.current);
+                    timerRef.current = null;
+                    return 0;
+                }
+
+                return prevTime - 1;
+            });
         }, 1000);
-      } else {
-        throw new Error('Invalid scenario data structure received from API');
-      }
+
     } catch (error) {
-      console.error('Error fetching scenarios:', error);
-      
-      // Set appropriate error message based on error type
-      const message = error.toString().includes('API key') ?
-        'Missing OpenAI API key. Please add your API key to the environment variables.' :
-        'Failed to load scenarios from API. Please try again later or contact support.';
-      
-      // Show the error message
-      setErrorMessage(message);
-      setShowError(true);
-      setShowLevelSelection(true); // Return to level selection
+        console.error('Error fetching scenarios:', error);
+
+        const message = error.message?.includes('API key')
+            ? 'Missing OpenAI API key. Please contact support.'
+            : 'Failed to load practice questions. Please try again later.';
+
+        setErrorMessage(message);
+        setShowError(true);
+
+        // Keep the user on level selection
+        setShowLevelSelection(true);
+        setShowScenario(false);
+        setTestStarted(false);
+
     } finally {
-      setLoading(false);
+        setIsFetchingScenarios(false);
     }
-  };
+};
 
   // Handle option selection
   const handleOptionSelect = (optionId) => {
@@ -1418,13 +1559,33 @@ function DecisionScenario() {
         />
       )}
 
-      {loading && (
+      {/* {loading && (
         <div className="loading-overlay">
           <div className="loading-spinner"></div>
           <p>Loading...</p>
         </div>
-      )}
+      )} */}
+{(loading || isFetchingScenarios) && (
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-gray-900/50 backdrop-blur-sm">
+        <div className="w-[90%] max-w-sm rounded-2xl bg-white p-8 text-center shadow-2xl">
 
+            <div className="mx-auto mb-5 h-12 w-12 animate-spin rounded-full border-4 border-gray-200 border-t-blue-600" />
+
+            <h3 className="mb-2 text-lg font-semibold text-gray-800">
+                {isFetchingScenarios
+                    ? 'Preparing Your Practice Questions'
+                    : 'Generating Your Report'}
+            </h3>
+
+            <p className="text-sm leading-relaxed text-gray-500">
+                {isFetchingScenarios
+                    ? 'Please wait while we generate your questions. This may take a few moments.'
+                    : 'Please wait while we analyze your responses and prepare your performance report.'}
+            </p>
+
+        </div>
+    </div>
+)}
       {showWelcome && renderWelcome()}
       
       {showLevelSelection && renderLevelSelection()}

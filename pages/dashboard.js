@@ -443,7 +443,7 @@ export default function dashboard({ Logout, user }) {
       icon: Target,
       color: "gold",
       progress: 25,
-      link: '#'//techMock
+      link: '/techMock'//techMock
     },
   ];
 
