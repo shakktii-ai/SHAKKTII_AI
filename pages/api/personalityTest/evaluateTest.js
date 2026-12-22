@@ -159,7 +159,7 @@ export default async function handler(req, res) {
           'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`
         },
         body: JSON.stringify({
-          model: 'gpt-4-turbo',
+          model: 'gpt-4.1',
           messages: [
             { role: 'system', content: 'You are a helpful assistant that analyzes personality test results.' },
             { role: 'user', content: prompt }

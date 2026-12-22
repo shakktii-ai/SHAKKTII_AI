@@ -392,7 +392,7 @@ async function getApiResponseReport(data) {
   const prompt = `Generate a report scoring (0-10) technical proficiency, communication, decision-making, confidence, language fluency and overall (0-50). Compare the original and provided responses, evaluating the user's answers based on ${JSON.stringify(data, null, 2)}. After scoring, give a detailed analysis of each area with relevant YouTube links, books, and website names for improvement. Provide a single comprehensive report, not question-wise.`;
 
   const payload = {
-    model: "gpt-4", // or gpt-4-turbo if using the turbo version
+    model: "gpt-4.1", // or gpt-4-turbo if using the turbo version
     temperature: 0.7,
     max_tokens: 1000,
     messages: [

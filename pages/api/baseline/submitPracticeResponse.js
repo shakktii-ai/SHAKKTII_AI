@@ -211,7 +211,7 @@ IMPORTANT: Only return valid JSON with no other text.`;
         method: 'POST',
         headers,
         body: JSON.stringify({
-          model: "gpt-4-turbo-preview",
+          model: "gpt-4.1",
           max_tokens: 500,
           temperature: 0.3, // Lower temperature for more consistent evaluations
           response_format: { type: "json_object" },

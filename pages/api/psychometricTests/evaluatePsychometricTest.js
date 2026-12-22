@@ -438,7 +438,7 @@ async function evaluateWithGPT(test, responses, profileType) {
           'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`
         },
         body: JSON.stringify({
-          model: "gpt-4-turbo",
+          model: "gpt-4.1",
           max_tokens: 4000,
           temperature: 0.5,
           response_format: { type: "json_object" },

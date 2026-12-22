@@ -114,7 +114,7 @@ Remember:
 
     // Call GPT-4-turbo API
     const completion = await openai.chat.completions.create({
-      model: "gpt-4-turbo",
+      model: "gpt-4.1",
       messages: [
         {
           role: "system",
@@ -294,7 +294,7 @@ async function generateFallbackQuestions(stream, department, subject, confidence
 
   try {
     const completion = await openai.chat.completions.create({
-      model: 'gpt-4-turbo-preview',
+      model: 'gpt-4.1',
       messages: [
         {
           role: 'system',

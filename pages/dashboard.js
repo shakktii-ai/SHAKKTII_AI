@@ -435,7 +435,7 @@ export default function dashboard({ Logout, user }) {
       icon: Brain,
       color: "teal",
       progress: 60,
-      link: "#"//skills
+      link: "/skills"//skills
     },
     {
       title: "Technical Training",

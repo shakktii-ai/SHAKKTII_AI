@@ -278,7 +278,7 @@ async function getChatGPTResponse(jobRole, level) {
   const prompt = `Generate 10 interview questions for a ${jobRole} position at ${level} level. Format the questions as a numbered list (1., 2., etc.) with each question on a new line.`;
 
   const payload = {
-    model: 'gpt-4', // Using gpt-4 for better structured responses
+    model: 'gpt-4.1', // Using gpt-4 for better structured responses
     temperature: 0.7,
     max_tokens: 1000,
     messages: [
