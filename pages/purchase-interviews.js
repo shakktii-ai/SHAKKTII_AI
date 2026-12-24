@@ -148,138 +148,201 @@ export default function PurchaseInterviews() {
   };
 
   return (
-    <>
-      <Head>
-        <title>Purchase Interviews - SHAKKTII AI</title>
-      </Head>
 
-      <Script
-        src="https://checkout.razorpay.com/v1/checkout.js"
-        strategy="beforeInteractive"
-      />
+  <>
+    <Head>
+      <title>Purchase Interviews - SHAKKTII AI</title>
+    </Head>
 
-      <div className="min-h-screen bg-gradient-to-b from-[#1c0032] to-black">
-        <img
-          src="/bg.gif"
-          alt="background"
-          className="absolute top-0 left-0 w-full h-full object-cover opacity-40 z-[-1]"
-        />
+    <Script
+      src="https://checkout.razorpay.com/v1/checkout.js"
+      strategy="beforeInteractive"
+    />
 
-        {/* Header with Back button */}
-        <div className="flex justify-between items-center px-6 py-4 bg-[#1a013a] bg-opacity-80 shadow-md">
-          <Link href="/profile">
-            <div className="text-white text-2xl cursor-pointer hover:text-[#e600ff] transition-colors">
-              <IoIosArrowBack />
-            </div>
-          </Link>
-          <h1 className="text-xl font-bold text-white">Purchase Interviews</h1>
-          <div className="w-5"></div> {/* Empty div for spacing */}
-        </div>
+    <div className="min-h-screen bg-[#F4F6FF]">
 
-        <div className="max-w-md mx-auto py-12 px-4">
-          <div className="bg-[#29064b] bg-opacity-90 rounded-xl shadow-lg overflow-hidden mb-8 p-6">
-            <h2 className="text-2xl font-bold text-white mb-6 text-center">
-              Purchase Additional Interviews
-            </h2>
-
-            {error && (
-              <div className="bg-red-500 bg-opacity-20 border border-red-500 text-red-100 px-4 py-3 rounded mb-4">
-                {error}
-              </div>
-            )}
-
-            {success && (
-              <div className="bg-green-500 bg-opacity-20 border border-green-500 text-green-100 px-4 py-3 rounded mb-4">
-                {success}
-              </div>
-            )}
-
-            <div className="mb-6">
-              <label className="block text-[#e600ff] text-sm font-semibold mb-2">
-                Number of Interviews
-              </label>
-              <div className="flex items-center border border-[#e600ff] rounded-lg overflow-hidden">
-                <button
-                  onClick={decrementCount}
-                  disabled={interviewCount <= 1 || loading}
-                  className="bg-[#3a0a5c] text-white px-4 py-2 focus:outline-none disabled:opacity-50"
-                >
-                  -
-                </button>
-                <input
-                  type="number"
-                  min="1"
-                  max="10"
-                  value={interviewCount}
-                  onChange={handleCountChange}
-                  className="flex-grow bg-[#1a0035] text-white text-center py-2 focus:outline-none"
-                  disabled={loading}
-                />
-                <button
-                  onClick={incrementCount}
-                  disabled={interviewCount >= 10 || loading}
-                  className="bg-[#3a0a5c] text-white px-4 py-2 focus:outline-none disabled:opacity-50"
-                >
-                  +
-                </button>
-              </div>
-              <p className="text-gray-400 text-xs mt-1">
-                Maximum 10 interviews per transaction
-              </p>
-            </div>
-
-            <div className="mb-6 p-4 bg-[#1a0035] rounded-lg">
-              <div className="flex justify-between mb-2">
-                <span className="text-gray-300">Price per Interview:</span>
-                <span className="text-white font-medium">₹1.00</span>
-              </div>
-              <div className="flex justify-between mb-2">
-                <span className="text-gray-300">Quantity:</span>
-                <span className="text-white font-medium">{interviewCount}</span>
-              </div>
-              <div className="border-t border-[#3a0a5c] my-2 pt-2"></div>
-              <div className="flex justify-between">
-                <span className="text-[#e600ff] font-semibold">Total:</span>
-                <span className="text-white font-bold">₹{interviewCount.toFixed(2)}</span>
-              </div>
-            </div>
-
-            <button
-              onClick={handlePayment}
-              disabled={loading || processingPayment}
-              className={`w-full py-3 rounded-lg font-bold text-white transition-all ${
-                loading || processingPayment
-                  ? 'bg-gray-500 cursor-not-allowed'
-                  : 'bg-gradient-to-r from-[#e600ff] to-[#8000ff] hover:shadow-lg hover:shadow-purple-500/30'
-              }`}
-            >
-              {loading ? (
-                <span className="flex justify-center items-center">
-                  <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                  </svg>
-                  Processing...
-                </span>
-              ) : processingPayment ? (
-                'Verifying Payment...'
-              ) : (
-                `Pay ₹${interviewCount.toFixed(2)} Now`
-              )}
-            </button>
+      {/* Header */}
+      <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#E5EAF5] bg-white/95 px-6 py-4 shadow-sm backdrop-blur-md">
+        <Link href="/profile">
+          <div className="cursor-pointer text-2xl text-[#2855B8] transition-all hover:-translate-x-1 hover:text-[#6C5CE7]">
+            <IoIosArrowBack />
           </div>
+        </Link>
 
-          <div className="bg-[#29064b] bg-opacity-90 rounded-xl p-4 text-gray-300 text-sm">
-            <h3 className="text-[#e600ff] font-semibold mb-2">Note:</h3>
-            <ul className="list-disc list-inside space-y-1">
-              <li>Each interview costs ₹1.00</li>
-              <li>Interview credits never expire</li>
-              <li>Payment processed securely via Razorpay</li>
-              <li>Test credentials: Use any future date for expiry and any CVV</li>
-            </ul>
-          </div>
-        </div>
+        <h1 className="text-xl font-bold text-[#263247]">
+          Purchase Interviews
+        </h1>
+
+        <div className="w-5" />
       </div>
-    </>
-  );
+
+      {/* Main Content */}
+      <div className="mx-auto max-w-md px-4 py-10">
+
+        {/* Purchase Card */}
+        <div className="mb-6 overflow-hidden rounded-2xl border border-[#E5EAF5] bg-white p-6 shadow-[0_4px_20px_rgba(40,85,184,0.07)] transition-all duration-300 hover:shadow-[0_10px_30px_rgba(40,85,184,0.10)]">
+
+          <h2 className="mb-6 text-center text-2xl font-bold text-[#263247]">
+            Purchase Additional Interviews
+          </h2>
+
+          {/* Error Message */}
+          {error && (
+            <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {error}
+            </div>
+          )}
+
+          {/* Success Message */}
+          {success && (
+            <div className="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+              {success}
+            </div>
+          )}
+
+          {/* Interview Quantity */}
+          <div className="mb-6">
+
+            <label className="mb-2 block text-sm font-semibold text-[#2855B8]">
+              Number of Interviews
+            </label>
+
+            <div className="flex overflow-hidden rounded-lg border border-[#C9D8FA] bg-[#F8FAFF] focus-within:border-[#2855B8] focus-within:ring-2 focus-within:ring-[#2855B8]/10">
+
+              <button
+                onClick={decrementCount}
+                disabled={interviewCount <= 1 || loading}
+                className="bg-[#E9EFFF] px-5 py-2.5 font-semibold text-[#2855B8] transition-colors hover:bg-[#DCE5FF] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                -
+              </button>
+
+              <input
+                type="number"
+                min="1"
+                max="10"
+                value={interviewCount}
+                onChange={handleCountChange}
+                className="min-w-0 flex-grow bg-transparent py-2.5 text-center font-semibold text-[#263247] outline-none"
+                disabled={loading}
+              />
+
+              <button
+                onClick={incrementCount}
+                disabled={interviewCount >= 10 || loading}
+                className="bg-[#E9EFFF] px-5 py-2.5 font-semibold text-[#2855B8] transition-colors hover:bg-[#DCE5FF] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                +
+              </button>
+
+            </div>
+
+            <p className="mt-2 text-xs text-slate-500">
+              Maximum 10 interviews per transaction
+            </p>
+          </div>
+
+          {/* Price Summary */}
+          <div className="mb-6 rounded-xl border border-[#E5EAF5] bg-[#F8FAFF] p-4">
+
+            <div className="mb-3 flex justify-between">
+              <span className="text-sm text-slate-600">
+                Price per Interview:
+              </span>
+              <span className="font-semibold text-[#263247]">
+                ₹1.00
+              </span>
+            </div>
+
+            <div className="mb-3 flex justify-between">
+              <span className="text-sm text-slate-600">
+                Quantity:
+              </span>
+              <span className="font-semibold text-[#263247]">
+                {interviewCount}
+              </span>
+            </div>
+
+            <div className="my-3 border-t border-[#DCE5FF]" />
+
+            <div className="flex justify-between">
+              <span className="font-bold text-[#2855B8]">
+                Total:
+              </span>
+              <span className="text-lg font-bold text-[#2855B8]">
+                ₹{interviewCount.toFixed(2)}
+              </span>
+            </div>
+
+          </div>
+
+          {/* Payment Button */}
+          <button
+            onClick={handlePayment}
+            disabled={loading || processingPayment}
+            className={`w-full rounded-lg py-3 font-bold text-white transition-all duration-300 ${
+              loading || processingPayment
+                ? "cursor-not-allowed bg-slate-400"
+                : "bg-[#2855B8] shadow-md shadow-blue-200 hover:-translate-y-0.5 hover:bg-[#1F469E] hover:shadow-lg"
+            }`}
+          >
+            {loading ? (
+              <span className="flex items-center justify-center">
+                <svg
+                  className="-ml-1 mr-3 h-5 w-5 animate-spin text-white"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  />
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  />
+                </svg>
+                Processing...
+              </span>
+            ) : processingPayment ? (
+              "Verifying Payment..."
+            ) : (
+              `Pay ₹${interviewCount.toFixed(2)} Now`
+            )}
+          </button>
+
+        </div>
+
+        {/* Important Notes */}
+        <div className="rounded-xl border border-[#E5EAF5] bg-white p-5 shadow-sm">
+
+          <h3 className="mb-3 flex items-center gap-2 font-bold text-[#2855B8]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#E9EFFF] text-sm">
+              i
+            </span>
+            Note:
+          </h3>
+
+          <ul className="list-inside list-disc space-y-2 text-sm leading-relaxed text-slate-600 marker:text-[#2855B8]">
+            <li>Each interview costs ₹1.00</li>
+            <li>Interview credits never expire</li>
+            <li>Payment processed securely via Razorpay</li>
+            <li>
+              Test credentials: Use any future date for expiry and any CVV
+            </li>
+          </ul>
+
+        </div>
+
+      </div>
+    </div>
+  </>
+);
+
 }

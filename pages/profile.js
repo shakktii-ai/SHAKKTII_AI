@@ -117,190 +117,267 @@ export default function Profile() {
        const goBack = () => {
          router.push('/dashboard'); // This will take the user to the previous page
        };
-     return (
-       <div className="relative min-h-screen bg-gradient-to-b from-[#1c0032] to-black">
-         <img
-           src="/bg.gif"
-           alt="background"
-           className="absolute top-0 left-0 w-full h-full object-cover opacity-40 z-[-1]"
-         />
-         {/* Header with Back button */}
-         <div className="flex justify-between items-center px-6 py-4 bg-[#1a013a] bg-opacity-80 shadow-md">
-           <div onClick={goBack} className="text-white text-2xl cursor-pointer hover:text-[#e600ff] transition-colors">
-             <IoIosArrowBack />
-          </div>
-           <h1 className="text-xl font-bold text-white">My Profile</h1>
-           <div className="w-5"></div> {/* Empty div for spacing */}
-         </div>
+     
+return (
+  <div className="relative min-h-screen bg-[#F4F6FF] text-[#263247]">
 
-        {isLoading ? (
-           <div className="flex justify-center items-center h-64">
-             <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-[#e600ff]"></div>
-           </div>
-        ) : (
-           <div className="max-w-4xl mx-auto px-4 py-6">
-             {/* Profile Card */}
-             <div className="bg-[#29064b] bg-opacity-80 rounded-xl shadow-lg overflow-hidden mb-8 transition-all hover:shadow-[#e600ff]/20 hover:shadow-lg">
-               <div className="p-6">
-                 <div className="flex flex-col md:flex-row items-center gap-6">
-                   <div className="relative">
-                     <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-[#e600ff] shadow-lg shadow-purple-500/30">
-                       <img 
-                         src={userData.profileImg || '/default-avatar.png'} 
-                         alt="Profile" 
-                         className="w-full h-full object-cover"
-                         onError={(e) => {
-                           e.target.onerror = null;
-                           e.target.src = '/default-avatar.png';
-                         }}
-                       />
-                     </div>
-                     <div className="absolute bottom-0 right-0 bg-[#e600ff] rounded-full p-1">
-                       <MdOutlineVerified className="text-white text-lg" />
-                     </div>
-                   </div>
-                   <div className="md:flex-1 text-center md:text-left">
-                     <h2 className="text-2xl font-bold text-white mb-1">{userData.fullName || 'User'}</h2>
-                     <p className="text-gray-300 text-sm mb-4 flex items-center justify-center md:justify-start">
-                       <span className="bg-[#e600ff] h-2 w-2 rounded-full mr-2"></span>
-                       {userData.email}
-                     </p>
-                    
-                     {/* Interview Statistics Card */}
-                     <div className="bg-[#1a0035] rounded-lg p-4 shadow-inner">
-                       <h3 className="text-[#e600ff] text-sm font-semibold mb-3 flex items-center">
-                         <BsBarChartFill className="mr-2" />
-                         INTERVIEW STATISTICS
-                       </h3>
-                       <div className="grid grid-cols-2 gap-4">
-                         <div className="bg-[#3a0a5c] p-3 rounded-lg text-center">
-                           <p className="text-xs text-gray-300 mb-1">AVAILABLE</p>
-                           <p className="text-xl font-bold text-white">
-                             {userData.no_of_interviews - userData.no_of_interviews_completed}
-                           </p>
-                         </div>
-                         <div className="bg-[#3a0a5c] p-3 rounded-lg text-center">
-                           <p className="text-xs text-gray-300 mb-1">COMPLETED</p>
-                           <p className="text-xl font-bold text-white">{userData.no_of_interviews_completed}</p>
-                         </div>
-                       </div>
-                       <div className="mt-4">
-                         <InterviewProgress userData={userData} />
-                       </div>
-                       <Link href="/purchase-interviews">
-                         <button className="w-full mt-4 py-2 bg-gradient-to-r from-[#8000ff] to-[#e600ff] text-white rounded-lg font-semibold text-sm transition-transform hover:scale-105 flex items-center justify-center">
-                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                           </svg>
-                           Buy More Interviews
-                         </button>
-                       </Link>
-                     </div>
-                   </div>
-                 </div>
-               </div>
-             </div>
+    {/* Header */}
+    <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#E5EAF5] bg-white/95 px-6 py-4 shadow-sm backdrop-blur-md">
+      <div
+        onClick={goBack}
+        className="cursor-pointer text-2xl text-[#2855B8] transition-all hover:-translate-x-1 hover:text-[#6C5CE7]"
+      >
+        <IoIosArrowBack />
+      </div>
 
-             {/* Actions Grid */}
-             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-               {/* Reports */}
-               <Link href="/oldreport">
-                 <div className="bg-[#29064b] bg-opacity-80 p-5 rounded-lg flex items-center gap-4 cursor-pointer transition-all hover:bg-[#3a0a5c] hover:shadow-md">
-                   <div className="bg-[#e600ff] p-3 rounded-full">
-                     <BsFileEarmarkText className="text-white text-xl" />
-                   </div>
-                   <div>
-                     <h3 className="text-white font-semibold">My Reports</h3>
-                     <p className="text-gray-300 text-xs">View your interview reports</p>
-                   </div>
-                 </div>
-               </Link>
+      <h1 className="text-xl font-bold text-[#263247]">
+        My Profile
+      </h1>
 
-               {/* Edit Profile */}
-               <Link href="/editProfile">
-                 <div className="bg-[#29064b] bg-opacity-80 p-5 rounded-lg flex items-center gap-4 cursor-pointer transition-all hover:bg-[#3a0a5c] hover:shadow-md">
-                   <div className="bg-[#e600ff] p-3 rounded-full">
-                     <FaUserEdit className="text-white text-xl" />
-                   </div>
-                  <div>
-                     <h3 className="text-white font-semibold">Edit Profile</h3>
-                     <p className="text-gray-300 text-xs">Update your personal information</p>
-                   </div>
-                 </div>
-               </Link>
-             </div>
+      <div className="w-5" />
+    </div>
 
-             {/* Settings & Info */}
-             <div className="bg-[#29064b] bg-opacity-80 rounded-xl overflow-hidden shadow-lg mb-8">
-               <div className="p-4 bg-[#3a0a5c]">
-                 <h3 className="text-white font-semibold flex items-center">
-                   <IoMdSettings className="mr-2" />
-                   Settings & Information
-                 </h3>
-               </div>
-               <div className="divide-y divide-[#3a0a5c]">
-                 <div className="flex justify-between items-center p-4 hover:bg-[#3a0a5c] cursor-pointer transition-colors">
-                   <div className="flex items-center gap-3">
-                     <FaLock className="text-[#e600ff]" />
-                     <span className="text-white">Change Password</span>
-                   </div>
-                   <div className="text-gray-400">
-                     <span>›</span>
-                   </div>
+    {isLoading ? (
+      <div className="flex h-64 items-center justify-center">
+        <div className="h-14 w-14 animate-spin rounded-full border-4 border-[#DCE5FF] border-t-[#2855B8]" />
+      </div>
+    ) : (
+      <div className="mx-auto max-w-4xl px-4 py-8">
+
+        {/* Profile Card */}
+        <div className="mb-8 overflow-hidden rounded-2xl border border-[#E5EAF5] bg-white shadow-[0_4px_20px_rgba(40,85,184,0.07)] transition-all duration-300 hover:shadow-[0_12px_30px_rgba(40,85,184,0.12)]">
+
+          <div className="p-6">
+            <div className="flex flex-col items-center gap-6 md:flex-row">
+
+              {/* Profile Image */}
+              <div className="relative shrink-0">
+                <div className="h-32 w-32 overflow-hidden rounded-full border-4 border-[#DCE5FF] shadow-lg shadow-blue-100">
+                  <img
+                    src={userData.profileImg || "/default-avatar.png"}
+                    alt="Profile"
+                    className="h-full w-full object-cover"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = "/default-avatar.png";
+                    }}
+                  />
+                </div>
+
+                <div className="absolute bottom-0 right-0 rounded-full border-2 border-white bg-[#2855B8] p-1.5">
+                  <MdOutlineVerified className="text-lg text-white" />
+                </div>
               </div>
-                
-                 <div className="flex justify-between items-center p-4 hover:bg-[#3a0a5c] cursor-pointer transition-colors">
-                   <div className="flex items-center gap-3">
-                     <FaInfoCircle className="text-[#e600ff]" />
-                     <span className="text-white">About App</span>
-                   </div>
-                   <div className="text-gray-400">
-                     <span>›</span>
-                   </div>
-                 </div>
-               
-                 <div className="flex justify-between items-center p-4 hover:bg-[#3a0a5c] cursor-pointer transition-colors">
-                   <div className="flex items-center gap-3">
-                     <FaLock className="text-[#e600ff]" />
-                     <span className="text-white">Privacy Policy</span>
-                   </div>
-                   <div className="text-gray-400">
-                     <span>›</span>
-                   </div>
-                 </div>
-                
-                 <div className="flex justify-between items-center p-4 hover:bg-[#3a0a5c] cursor-pointer transition-colors">
-                   <div className="flex items-center gap-3">
-                     <FaShare className="text-[#e600ff]" />
-                     <span className="text-white">Share This App</span>
-                   </div>
-                   <div className="text-gray-400">
-                     <span>›</span>
-                   </div>
-                 </div>
-               </div>
-             </div>
 
-             {/* Action Buttons */}
-             <div className="flex flex-col sm:flex-row justify-center gap-4 mt-6 mb-8">
-               <Link href="/role">
-                 <button className="bg-gradient-to-r from-[#e600ff] to-[#8000ff] text-white font-bold py-3 px-8 rounded-full shadow-lg shadow-purple-500/30 hover:shadow-purple-500/50 transition-all transform hover:scale-105">
-                   Start New Interview
-                 </button>
-               </Link>
-               <Link href="/purchase-interviews">
-               <button className="bg-[#3a0a5c] text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-[#500d80] transition-all transform hover:scale-105 flex items-center">
-                   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                   </svg>
-                  Buy More Interviews
-                 </button>
-               </Link>
-             </div>
-           </div>
-         )}
-     </div>
-     );
+              {/* User Information */}
+              <div className="md:flex-1 text-center md:text-left">
+
+                <h2 className="mb-1 text-2xl font-bold text-[#263247]">
+                  {userData.fullName || "User"}
+                </h2>
+
+                <p className="mb-5 flex items-center justify-center text-sm text-slate-500 md:justify-start">
+                  <span className="mr-2 h-2 w-2 rounded-full bg-emerald-500" />
+                  {userData.email}
+                </p>
+
+                {/* Interview Statistics */}
+                <div className="rounded-xl border border-[#E5EAF5] bg-[#F8FAFF] p-4">
+
+                  <h3 className="mb-3 flex items-center text-sm font-bold tracking-wide text-[#2855B8]">
+                    <BsBarChartFill className="mr-2" />
+                    INTERVIEW STATISTICS
+                  </h3>
+
+                  <div className="grid grid-cols-2 gap-4">
+
+                    <div className="rounded-xl border border-[#E5EAF5] bg-white p-3 text-center shadow-sm">
+                      <p className="mb-1 text-xs font-medium text-slate-500">
+                        AVAILABLE
+                      </p>
+                      <p className="text-xl font-bold text-[#2855B8]">
+                        {userData.no_of_interviews - userData.no_of_interviews_completed}
+                      </p>
+                    </div>
+
+                    <div className="rounded-xl border border-[#E5EAF5] bg-white p-3 text-center shadow-sm">
+                      <p className="mb-1 text-xs font-medium text-slate-500">
+                        COMPLETED
+                      </p>
+                      <p className="text-xl font-bold text-[#2855B8]">
+                        {userData.no_of_interviews_completed}
+                      </p>
+                    </div>
+
+                  </div>
+
+                  <div className="mt-4">
+                    <InterviewProgress userData={userData} />
+                  </div>
+
+                  <Link href="/purchase-interviews">
+                    <button className="mt-4 flex w-full items-center justify-center rounded-lg bg-[#2855B8] py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-200 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1F469E] hover:shadow-lg">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="mr-2 h-4 w-4"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                        />
+                      </svg>
+                      Buy More Interviews
+                    </button>
+                  </Link>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Actions Grid */}
+        <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+
+          {/* My Reports */}
+          <Link href="/oldreport">
+            <div className="group flex cursor-pointer items-center gap-4 rounded-xl border border-[#E5EAF5] bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_10px_25px_rgba(40,85,184,0.10)]">
+
+              <div className="rounded-full bg-[#E9EFFF] p-3 text-[#2855B8] transition-all duration-300 group-hover:bg-[#2855B8] group-hover:text-white">
+                <BsFileEarmarkText className="text-xl" />
+              </div>
+
+              <div>
+                <h3 className="font-semibold text-[#263247] transition-colors group-hover:text-[#2855B8]">
+                  My Reports
+                </h3>
+                <p className="text-xs text-slate-500">
+                  View your interview reports
+                </p>
+              </div>
+            </div>
+          </Link>
+
+          {/* Edit Profile */}
+          <Link href="/editProfile">
+            <div className="group flex cursor-pointer items-center gap-4 rounded-xl border border-[#E5EAF5] bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_10px_25px_rgba(40,85,184,0.10)]">
+
+              <div className="rounded-full bg-[#E9EFFF] p-3 text-[#2855B8] transition-all duration-300 group-hover:bg-[#2855B8] group-hover:text-white">
+                <FaUserEdit className="text-xl" />
+              </div>
+
+              <div>
+                <h3 className="font-semibold text-[#263247] transition-colors group-hover:text-[#2855B8]">
+                  Edit Profile
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Update your personal information
+                </p>
+              </div>
+            </div>
+          </Link>
+
+        </div>
+
+        {/* Settings & Information */}
+        <div className="mb-8 overflow-hidden rounded-xl border border-[#E5EAF5] bg-white shadow-sm">
+
+          <div className="border-b border-[#E5EAF5] bg-[#F8FAFF] p-4">
+            <h3 className="flex items-center font-semibold text-[#263247]">
+              <IoMdSettings className="mr-2 text-[#2855B8]" />
+              Settings & Information
+            </h3>
+          </div>
+
+          <div className="divide-y divide-[#EDF0F7]">
+
+            {/* Change Password */}
+            <div className="flex cursor-pointer items-center justify-between p-4 transition-colors hover:bg-[#F4F7FF]">
+              <div className="flex items-center gap-3">
+                <FaLock className="text-[#2855B8]" />
+                <span className="text-sm font-medium text-[#263247]">
+                  Change Password
+                </span>
+              </div>
+              <span className="text-xl text-slate-400">›</span>
+            </div>
+
+            {/* About App */}
+            <div className="flex cursor-pointer items-center justify-between p-4 transition-colors hover:bg-[#F4F7FF]">
+              <div className="flex items-center gap-3">
+                <FaInfoCircle className="text-[#2855B8]" />
+                <span className="text-sm font-medium text-[#263247]">
+                  About App
+                </span>
+              </div>
+              <span className="text-xl text-slate-400">›</span>
+            </div>
+
+            {/* Privacy Policy */}
+            <div className="flex cursor-pointer items-center justify-between p-4 transition-colors hover:bg-[#F4F7FF]">
+              <div className="flex items-center gap-3">
+                <FaLock className="text-[#2855B8]" />
+                <span className="text-sm font-medium text-[#263247]">
+                  Privacy Policy
+                </span>
+              </div>
+              <span className="text-xl text-slate-400">›</span>
+            </div>
+
+            {/* Share App */}
+            <div className="flex cursor-pointer items-center justify-between p-4 transition-colors hover:bg-[#F4F7FF]">
+              <div className="flex items-center gap-3">
+                <FaShare className="text-[#2855B8]" />
+                <span className="text-sm font-medium text-[#263247]">
+                  Share This App
+                </span>
+              </div>
+              <span className="text-xl text-slate-400">›</span>
+            </div>
+
+          </div>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="mb-8 mt-6 flex flex-col justify-center gap-4 sm:flex-row">
+
+          <Link href="/role">
+            <button className="w-full rounded-full bg-[#2855B8] px-8 py-3 font-bold text-white shadow-lg shadow-blue-200 transition-all duration-300 hover:-translate-y-1 hover:bg-[#1F469E] hover:shadow-xl sm:w-auto">
+              Start New Interview
+            </button>
+          </Link>
+
+          <Link href="/purchase-interviews">
+            <button className="flex w-full items-center justify-center rounded-full border border-[#DCE5FF] bg-white px-8 py-3 font-bold text-[#2855B8] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[#E9EFFF] hover:shadow-md sm:w-auto">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="mr-2 h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                />
+              </svg>
+              Buy More Interviews
+            </button>
+          </Link>
+
+        </div>
+      </div>
+    )}
+  </div>
+);
+
    }
 //   import { useEffect, useState } from "react";
 // import { useRouter } from "next/router";

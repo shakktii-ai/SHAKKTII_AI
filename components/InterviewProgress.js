@@ -91,55 +91,72 @@ const InterviewProgress = ({ userData = null }) => {
   const completionPercentage = 
     (interviewStats.no_of_interviews_completed / Math.max(interviewStats.no_of_interviews, 1)) * 100;
 
-  return (
-    <div className="bg-gray-800 p-6 rounded-lg shadow-lg mb-6 relative">
-      {loading && (
-        <div className="absolute top-2 right-2">
-          <div className="w-4 h-4 border-2 border-t-2 border-blue-500 rounded-full animate-spin"></div>
-        </div>
-      )}
-      <h2 className="text-xl font-semibold mb-4 text-white">Interview Completion Progress</h2>
-      
-      <div className="flex justify-between items-center mb-4">
-        <span className="text-lg font-medium text-white">Interviews Completed</span>
-        <span className="text-xl font-bold text-white">
-          {interviewStats.no_of_interviews_completed} / {interviewStats.no_of_interviews}
-        </span>
+  
+return (
+  <div className="relative mb-6 rounded-xl border border-[#DCE5FF] bg-[#EEF3FF] p-5 shadow-sm transition-all duration-300 hover:shadow-md">
+
+    {/* Loading Spinner */}
+    {loading && (
+      <div className="absolute right-3 top-3">
+        <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#DCE5FF] border-t-[#2855B8]" />
       </div>
-      
-      <div className="w-full bg-gray-700 rounded-full h-4 mb-4">
-        <div 
-          className="bg-gradient-to-r from-indigo-500 to-pink-500 h-4 rounded-full transition-all duration-500" 
-          style={{ width: `${completionPercentage}%` }}
-        ></div>
-      </div>
-      
-      <div className="flex justify-between text-sm text-gray-400">
-        <span>0%</span>
-        <span>50%</span>
-        <span>100%</span>
-      </div>
-      
-      <div className="mt-4 text-sm text-gray-300">
-        {interviewStats.no_of_interviews_completed === 0 
-          ? "You haven't completed any interviews yet. Start your first interview to see your progress!" 
-          : interviewStats.no_of_interviews_completed === interviewStats.no_of_interviews 
-            ? "Congratulations! You've completed all available interviews. Great job!" 
-            : `You've completed ${interviewStats.no_of_interviews_completed} out of ${interviewStats.no_of_interviews} interviews. Keep going!`}
-      </div>
-      
-      {interviewStats.no_of_interviews_completed < interviewStats.no_of_interviews && (
-        <div className="mt-6 text-center">
-          <button 
-            onClick={handleStartInterview} 
-            className="px-5 py-2 bg-gradient-to-r from-indigo-600 to-pink-500 text-white rounded-lg shadow-lg hover:from-indigo-700 hover:to-pink-600 transition-all duration-200"
-          >
-            Start Next Interview
-          </button>
-        </div>
-      )}
+    )}
+
+    {/* Heading */}
+    <h2 className="mb-4 flex items-center gap-2 text-base font-bold text-[#263247]">
+      Interview Completion Progress
+    </h2>
+
+    {/* Completed Statistics */}
+    <div className="mb-4 flex items-center justify-between gap-2">
+      <span className="text-sm font-medium text-slate-600">
+        Interviews Completed
+      </span>
+
+      <span className="text-base font-bold text-[#2855B8]">
+        {interviewStats.no_of_interviews_completed} / {interviewStats.no_of_interviews}
+      </span>
     </div>
-  );
+
+    {/* Progress Bar */}
+    <div className="mb-3 h-3 w-full overflow-hidden rounded-full bg-[#DCE5FF]">
+      <div
+        className="h-full rounded-full bg-gradient-to-r from-[#2855B8] to-[#6C5CE7] transition-all duration-500 ease-out"
+        style={{ width: `${completionPercentage}%` }}
+      />
+    </div>
+
+    {/* Percentage Labels */}
+    <div className="flex justify-between text-xs font-medium text-slate-500">
+      <span>0%</span>
+      <span>50%</span>
+      <span>100%</span>
+    </div>
+
+    {/* Progress Message */}
+    <div className="mt-4 text-sm leading-relaxed text-slate-600">
+      {interviewStats.no_of_interviews_completed === 0
+        ? "You haven't completed any interviews yet. Start your first interview to see your progress!"
+        : interviewStats.no_of_interviews_completed === interviewStats.no_of_interviews
+          ? "Congratulations! You've completed all available interviews. Great job!"
+          : `You've completed ${interviewStats.no_of_interviews_completed} out of ${interviewStats.no_of_interviews} interviews. Keep going!`}
+    </div>
+
+    {/* Start Interview Button */}
+    {interviewStats.no_of_interviews_completed < interviewStats.no_of_interviews && (
+      <div className="mt-5 text-center">
+        <button
+          onClick={handleStartInterview}
+          className="rounded-lg bg-[#2855B8] px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-200 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1F469E] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#2855B8]/30 focus:ring-offset-2"
+        >
+          Start Next Interview
+        </button>
+      </div>
+    )}
+
+  </div>
+);
+
 };
 
 export default InterviewProgress;
