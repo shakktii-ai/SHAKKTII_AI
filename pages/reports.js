@@ -491,6 +491,7 @@ useEffect(() => {
     open={showShareModal}
     onClose={() => setShowShareModal(false)}
     skills={skills}
+    reportData={selectedReport}
     selectedPlatform={selectedPlatform}
     setSelectedPlatform={setSelectedPlatform}
     platforms={platforms}
