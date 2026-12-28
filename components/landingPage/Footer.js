@@ -109,7 +109,10 @@
 
 // export default Footer;
 import React from "react";
-
+import { useState } from "react";
+import TermsAndConditions from "@/components/terms";
+import Policy from "@/components/Policy";
+import Link from "next/link";
 const Icons = [
   { name: "instagram", src: "/Instagram.png", link: "https://www.instagram.com/shakktii_ai/" },
   { 
@@ -120,6 +123,8 @@ const Icons = [
 ];
 
 const Footer = () => {
+  const [showTerms, setShowTerms] = useState(false);
+    const [showPolicy, setShowPolicy] = useState(false);
   return (
     <footer className="bg-[#1E0A40] text-white py-16 px-10">
       <div className="max-w-7xl mx-auto">
@@ -209,15 +214,34 @@ const Footer = () => {
 
           {/* Column 4 */}
           <div>
-            <h4 className="font-bold text-lg mb-6 text-[#B3B3EA]">LEGAL</h4>
-            <ul className="space-y-3 text-white">
-              <li>• Terms & Conditions</li>
-              <li>• Privacy Policy</li>
-              <li>• Refund & Cancellation</li>
-            </ul>
+            <h3 className="text-[#B3B3EA] font-bold text-lg mb-6 uppercase">
+              Legal
+            </h3>
+
+            <div className="space-y-3 text-white">
+              <button
+                onClick={() => setShowTerms(true)}
+                className="block hover:text-[#6F24E8]"
+              >
+                Terms & Conditions
+              </button>
+
+              <button
+                onClick={() => setShowPolicy(true)}
+                className="block hover:text-[#6F24E8]"
+              >
+                Privacy Policy
+              </button>
+
+              <Link href="/" className="block hover:text-[#6F24E8]">
+                Refund & Cancellation
+              </Link>
+            </div>
           </div>
         </div>
       </div>
+            {showTerms && <TermsAndConditions onClose={() => setShowTerms(false)} />}
+            {showPolicy && <Policy onClose={() => setShowPolicy(false)} />}
     </footer>
   );
 };
