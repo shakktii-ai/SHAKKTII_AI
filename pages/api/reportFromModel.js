@@ -389,8 +389,73 @@ async function getApiResponseReport(data) {
     'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`, // Use your GPT API key here
   };
 
-  const prompt = `Generate a report scoring (0-10) technical proficiency, communication, decision-making, confidence, language fluency and overall (0-50). Compare the original and provided responses, evaluating the user's answers based on ${JSON.stringify(data, null, 2)}. After scoring, give a detailed analysis of each area with relevant YouTube links, books, and website names for improvement. Provide a single comprehensive report, not question-wise.`;
+  // const prompt = `Generate a report scoring (0-10) technical proficiency, communication, decision-making, confidence, language fluency and overall (0-50). Compare the original and provided responses, evaluating the user's answers based on ${JSON.stringify(data, null, 2)}. After scoring, give a detailed analysis of each area with relevant YouTube links, books, and website names for improvement. Provide a single comprehensive report, not question-wise.`;
+const prompt = `
+Generate an interview evaluation report based on the candidate's original questions and provided answers.
 
+Evaluate these five areas:
+1. Technical Proficiency (0-10)
+2. Communication (0-10)
+3. Decision-making (0-10)
+4. Confidence (0-10)
+5. Language Fluency (0-10)
+
+Calculate the Overall Score out of 50 by adding the five individual scores.
+
+IMPORTANT: Follow the exact report format below. Do not change the structure.
+
+Technical Proficiency: X/10
+
+Provide a short paragraph explaining the candidate's technical knowledge and understanding.
+
+Communication: X/10
+
+Provide a short paragraph explaining the candidate's communication skills.
+
+Decision-making: X/10
+
+Provide a short paragraph explaining the candidate's decision-making abilities.
+
+Confidence: X/10
+
+Provide a short paragraph explaining the candidate's confidence.
+
+Language Fluency: X/10
+
+Provide a short paragraph explaining the candidate's language fluency.
+
+Overall: X/50
+
+Provide a short paragraph summarizing the candidate's overall performance.
+
+Improvement Recommendations:
+
+1. Technical Proficiency: Provide practical recommendations along with relevant YouTube links, book titles, and website names to help improve technical knowledge.
+2. Communication: Provide recommendations with relevant YouTube links, books, and websites to improve communication skills.
+3. Decision-making: Provide recommendations with relevant YouTube links, books, and websites to improve decision-making abilities.
+4. Confidence: Provide recommendations with relevant YouTube links, books, and websites to build confidence.
+5. Language Fluency: Provide recommendations with relevant YouTube links, books, and websites to improve language fluency.
+
+STRICT FORMATTING RULES:
+- Use plain text only.
+- Do not use Markdown tables.
+- Do not use Markdown headings.
+- Do not use bold or italic formatting.
+- Do not add candidate level, role, comparative analysis, strengths and weaknesses, or other extra sections.
+- Keep the five score labels exactly as written above.
+- Always write scores in the format X/10.
+- Always write the overall score in the format X/50.
+- Keep explanations concise, meaningful and based on actual candidate answers.
+- Do not invent candidate responses or experience.
+- If no answers are provided, evaluate the absence of responses fairly.
+- A genuine zero score must be represented as 0/10.
+- Ensure the overall score equals the sum of the five individual scores.
+
+Candidate interview data:
+${JSON.stringify(data, null, 2)}
+
+Return only the completed report in the exact specified format.
+`;
   const payload = {
     model: "gpt-4.1", // or gpt-4-turbo if using the turbo version
     temperature: 0.7,
