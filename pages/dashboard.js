@@ -11,6 +11,7 @@ import { ScoreChart } from "@/components/dashboard/ScoreChart";
 import { DailyNudge } from "@/components/dashboard/DailyNudge";
 import { PointsOverview } from "@/components/dashboard/PointsOverview";
 import { PointsHistory } from "@/components/dashboard/PointsHistory";
+import Navbar from "@/components/dashboard/navbar";
 import Link from "next/link";
 import JobFinder from "../components/jobFinder";
 import Head from "next/head";
@@ -466,20 +467,25 @@ export default function dashboard({ Logout, user }) {
 
 
       <div className="min-h-screen mt-20 bg-background">
-        <header className="fixed top-0 z-50 w-full bg-card/80 backdrop-blur-md border-b border-border-light">
+         <Navbar
+    Logout={Logout}
+    user={user}
+    pointsData={pointsData}
+  />
+        {/* <header className="fixed top-0 z-50 w-full bg-card/80 backdrop-blur-md border-b border-border-light">
           <div className="container mx-auto px-4">
-            <div className="flex h-16 items-center justify-between">
+            <div className="flex h-16 items-center justify-between"> */}
               {/* Logo */}
-              <div className="flex items-center gap-8">
+              {/* <div className="flex items-center gap-8">
                 <Link href="/" className="flex items-center gap-2">
                   <div className="h-9 w-9 rounded-lg flex items-center justify-center">
                     <span className="text-lg font-bold text-primary-foreground"><img src="MM_LOGO1.png" alt="" className="w-8 h-8" /></span>
                   </div>
                   <span className="text-xl font-bold bg-gradient-to-r from-[#215AB9] to-[#33B29C] bg-clip-text text-transparent hidden sm:inline">MockMingle</span>
-                </Link>
+                </Link> */}
 
                 {/* Desktop Nav */}
-                <nav className="hidden md:flex items-center gap-1">
+                {/* <nav className="hidden md:flex items-center gap-1">
                   {navItems.map((item) => {
                     const active = isActive(item.href);
                     return (
@@ -494,10 +500,10 @@ export default function dashboard({ Logout, user }) {
                     );
                   })}
                 </nav>
-              </div>
+              </div> */}
 
               {/* Right side */}
-              <div className="flex items-center gap-3">
+              {/* <div className="flex items-center gap-3">
                 <div className="hidden sm:block">
                   <StreakBadge days={pointsData.currentStreak} />
                 </div>
@@ -546,9 +552,9 @@ export default function dashboard({ Logout, user }) {
                       </div>
                     )}
                   </div>
-                ) : null}
+                ) : null} */}
                 {/* Mobile menu button */}
-                <Button
+                {/* <Button
                   variant="ghost"
                   size="icon"
                   className="md:hidden"
@@ -557,10 +563,10 @@ export default function dashboard({ Logout, user }) {
                   {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
                 </Button>
               </div>
-            </div>
+            </div> */}
 
             {/* Mobile Nav */}
-            {isMenuOpen && (
+            {/* {isMenuOpen && (
               <nav className="md:hidden py-4 border-t border-border-light animate-fade-in">
                 <div className="flex flex-col gap-1">
                   {navItems.map((item) => {
@@ -591,7 +597,7 @@ export default function dashboard({ Logout, user }) {
             )}
           </div>
         </header>
-
+ */}
         <main className="container mx-auto px-6 py-8">
           <div className="w-full rounded-2xl bg-gradient-to-r from-[#7060E7] to-[#0AADD8] px-5 py-5 md:px-8 md:py-6">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5">

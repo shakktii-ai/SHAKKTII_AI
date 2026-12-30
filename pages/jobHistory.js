@@ -5,8 +5,8 @@ import JobCard from "@/components/jobCard"; // Adjust this import path as needed
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import Footer from "@/components/dashboard/Footer";
-
-export default function HistoryPage() {
+import Navbar from "@/components/dashboard/navbar";
+export default function HistoryPage({Logout,user}) {
     const [savedJobs, setSavedJobs] = useState([]);
     const [historyLoading, setHistoryLoading] = useState(false);
     const [historyError, setHistoryError] = useState(null);
@@ -64,17 +64,22 @@ export default function HistoryPage() {
     });
 
     return (
-        <div className=" max-w-full mx-auto min-vh-100">
+        <div className=" max-w-full mx-auto min-vh-100 mt-20">
+            <Navbar
+                Logout={Logout}
+                user={user}
+              
+              />
             {/* Navigation Header Left / Right Sync Row */}
             <div className="w-full my-6 flex items-center justify-between px-2">
                 {/* Left Side: Navigation Link */}
-                <Link 
+                {/* <Link 
                     href="/dashboard" 
                     className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-indigo-600 transition-colors duration-200"
                 >
                     <ArrowLeft className="mr-2 h-4 w-4" />
                     Back to Dashboard
-                </Link>
+                </Link> */}
 
                 {/* Right Side: Jobs Counter */}
                 <span className="text-slate-500 text-xs sm:text-sm font-medium tracking-tight">

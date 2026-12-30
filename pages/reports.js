@@ -12,7 +12,7 @@ import ShareReportModal from '@/components/premium/ShareReport';
 import { extractSkillFeedback, extractSkillOpportunities } from '@/utils/feedbackParser';
 import { cn } from "@/lib/utils";
 import Footer from '@/components/dashboard/Footer';
-
+import Navbar from "@/components/dashboard/navbar";
 // --- Skeleton Components ---
 const StatCardSkeleton = () => (
     <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm animate-pulse">
@@ -55,7 +55,7 @@ const HistoryItemSkeleton = () => (
     </div>
 );
 
-export default function PremiumReportsPage() {
+export default function PremiumReportsPage({Logout,user}) {
     const router = useRouter();
     const [email, setEmail] = useState('');
     const [loading, setLoading] = useState(true);
@@ -295,19 +295,23 @@ useEffect(() => {
     const navUser = email ? { value: true, name: email.split('@')[0] } : null;
 
     return (
-        <div className="min-h-screen bg-[#F5F5FF]">
+        <div className="min-h-screen bg-[#F5F5FF] mt-20">
             <Head>
                 <title>My Reports | SHAKKTII AI</title>
             </Head>
             {/* <PremiumNavbar user={navUser} Logout={handleLogout} /> */}
-
+<Navbar
+    Logout={Logout}
+    user={user}
+  
+  />
             <main className="mx-auto max-w-8xl px-4 py-8 sm:px-6 lg:px-8">
-                <div className="mb-6">
+                {/* <div className="mb-6">
                     <Link href="/dashboard" className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-indigo-600 transition-colors">
                         <ArrowLeft className="mr-2 h-4 w-4" />
                         Back to Dashboard
                     </Link>
-                </div>
+                </div> */}
                 <ReportsHeader
                     onViewFullReport={() => setIsModalOpen(true)}
                      onShareReport={() => setShowShareModal(true)}

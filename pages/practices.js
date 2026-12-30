@@ -13,7 +13,8 @@ import {
   ShuffleIcon,
 } from "lucide-react";
 import Footer from '@/components/dashboard/Footer';
-function Practices() {
+import Navbar from '@/components/dashboard/navbar';
+function Practices({Logout,user}) {
   const router = useRouter();
   const [userName, setUserName] = useState('');
 
@@ -97,16 +98,16 @@ function Practices() {
       <Head>
         <title>SHAKKTII AI - Practice Tests</title>
       </Head>
-      <div className="min-h-screen bg-[#f5f5ff]">
+      <div className="min-h-screen bg-[#f5f5ff] mt-20">
         <div className="container mx-auto px-4 py-4">
+          <Navbar
+              Logout={Logout}
+              user={user}
+            
+            />
           {/* Header */}
           <div className="flex items-center justify-between ">
-             <div className="mb-6">
-                    <Link href="/dashboard" className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-indigo-600 transition-colors">
-                        <ArrowLeft className="mr-2 h-4 w-4" />
-                        Back to Dashboard
-                    </Link>
-            </div>
+             
             {/* <div className="flex items-center ">
               <div className="mr-4 text-right">
                 <p className="text-sm text-gray-600">Welcome,</p>

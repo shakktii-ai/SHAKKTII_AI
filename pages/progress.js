@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { Line, Radar, Bar } from 'react-chartjs-2';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import Navbar from "@/components/dashboard/navbar"
 import InterviewProgress from '../components/InterviewProgress';
 import {
   Chart as ChartJS,
@@ -32,7 +33,7 @@ ChartJS.register(
   Legend
 );
 
-export default function Progress() {
+export default function Progress({ Logout, user }) {
   const [reports, setReports] = useState([]);
   const [loading, setLoading] = useState(true);
   const [userEmail, setUserEmail] = useState(null);
@@ -332,52 +333,86 @@ export default function Progress() {
     };
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-2xl font-semibold">Loading reports...</div>
-      </div>
-    );
-  }
+  // if (loading) {
+  //   return (
+  //     <div className="min-h-screen flex items-center justify-center">
+  //       <div className="text-2xl font-semibold">Loading reports...</div>
+  //     </div>
+  //   );
+  // }
 
   // Do not mount Chart.js with empty datasets. There is no progress to chart
   // until the user completes their first interview.
-  if (reports.length === 0) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex flex-col">
-        <main className="flex-1 flex items-center justify-center px-4 py-12">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-10 text-center shadow-lg">
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-purple-50 text-3xl">
-              📊
-            </div>
-            <h1 className="text-2xl font-bold text-gray-800">No progress data yet</h1>
-            <p className="mt-3 text-gray-500">
-              Complete an interview to see your skill scores, performance trends, and progress comparisons here.
-            </p>
-            <button
-              onClick={() => router.push('/dashboard')}
-              className="mt-6 rounded-lg bg-purple-600 px-5 py-2.5 font-semibold text-white transition-colors hover:bg-purple-700"
-            >
-              Back to Dashboard
-            </button>
-          </div>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
+  // if (reports.length === 0) {
+  //   return (
+  //     <div className="min-h-screen bg-gray-50 flex flex-col">
+  //       <main className="flex-1 flex items-center justify-center px-4 py-12">
+  //         <div className="w-full max-w-lg rounded-2xl bg-white p-10 text-center shadow-lg">
+  //           <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-purple-50 text-3xl">
+  //             📊
+  //           </div>
+  //           <h1 className="text-2xl font-bold text-gray-800">No progress data yet</h1>
+  //           <p className="mt-3 text-gray-500">
+  //             Complete an interview to see your skill scores, performance trends, and progress comparisons here.
+  //           </p>
+  //           <button
+  //             onClick={() => router.push('/dashboard')}
+  //             className="mt-6 rounded-lg bg-purple-600 px-5 py-2.5 font-semibold text-white transition-colors hover:bg-purple-700"
+  //           >
+  //             Back to Dashboard
+  //           </button>
+  //         </div>
+  //       </main>
+  //       <Footer />
+  //     </div>
+  //   );
+  // }
 
   const chartData = prepareChartData();
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
-        <div className="mb-6">
-          <Link href="/dashboard" className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-indigo-600 transition-colors">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Dashboard
-          </Link>
+    <div className="min-h-screen  mt-20">
+       <Navbar
+    Logout={Logout}
+    user={user}
+  
+  />
+   {loading ? (
+      // Loading inside the page, below Navbar
+      <main className="min-h-[60vh] flex items-center justify-center">
+        <div className="text-xl font-semibold text-gray-600">
+          Loading reports...
         </div>
+      </main>
+    ) : reports.length === 0 ? (
+      // No reports message below Navbar
+      <main className="min-h-[60vh] flex items-center justify-center px-4 py-12">
+        <div className="w-full max-w-lg rounded-2xl bg-white p-10 text-center shadow-lg">
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-3xl">
+            📊
+          </div>
+
+          <h1 className="text-2xl font-bold text-gray-800">
+            No progress data yet
+          </h1>
+
+          <p className="mt-3 text-gray-500">
+            Complete an interview to see your skill scores, performance trends,
+            and progress comparisons here.
+          </p>
+
+          <button
+            onClick={() => router.push('/dashboard')}
+            className="mt-6 rounded-lg bg-blue-600 px-5 py-2.5 font-semibold text-white transition-colors hover:bg-blue-700"
+          >
+            Back to Dashboard
+          </button>
+        </div>
+      </main>
+    ) : (
+      <>
+      <div className="container mx-auto py-8 px-4 sm:px-6 lg:px-8">
+       
         <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
           <h1 className="text-3xl font-bold text-center text-gray-800">My Interview Progress</h1>
           {userEmail && (
@@ -847,6 +882,8 @@ export default function Progress() {
         </div>
 
       </div>
+      </>
+    )}
       <Footer />
     </div>
   );
